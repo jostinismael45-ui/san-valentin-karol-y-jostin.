@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invitación San Valentín ❤️</title>
+
+<style>
+body{
+margin:0;
+font-family: Arial, Helvetica, sans-serif;
+text-align:center;
+background: linear-gradient(135deg,#ff758c,#ff7eb3);
+overflow:hidden;
+}
+
+h1{
+font-size:40px;
+color:white;
+margin-top:60px;
+}
+
+button{
+padding:15px 20px;
+font-size:18px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+margin:10px;
+}
+
+.principal{
+background:white;
+color:#ff4d6d;
+}
+
+.si{
+background:#4CAF50;
+color:white;
+}
+
+.no{
+background:#f44336;
+color:white;
+position:absolute;
+}
+
+.pantalla{
+display:none;
+}
+
+.activa{
+display:block;
+}
+
+.mensaje{
+font-size:28px;
+color:white;
+margin-top:100px;
+}
+
+.corazon{
+position:absolute;
+font-size:20px;
+animation: caer 5s linear infinite;
+}
+
+@keyframes caer{
+0%{transform: translateY(-100px);}
+100%{transform: translateY(100vh);}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PANTALLA 1 -->
+<div id="pantalla1" class="activa">
+<h1>💖 Invitación por San Valentín 💖</h1>
+<button class="principal" onclick="mostrarPantalla2()">Pulsa aquí mi princesa</button>
+</div>
+
+<!-- PANTALLA 2 -->
+<div id="pantalla2" class="pantalla">
+<h1>Te lo hice con mucho cariño ❤️</h1>
+<h2 style="color:white;">¿Quieres ser mi San Valentín Karol?</h2>
+
+<button class="si" onclick="acepto()">Sí, sí quiero 💕</button>
+<button class="no" id="botonNo">No 😢</button>
+</div>
+
+<!-- PANTALLA FINAL -->
+<div id="pantallaFinal" class="pantalla">
+<div class="mensaje">
+Woooow me aceptaste!!!! 😍 <br><br>
+Te espero el 14 de febrero para un picnic tú y yo ❤️ <br><br>
+Te amo 💖
+</div>
+</div>
+
+<script>
+
+function mostrarPantalla2(){
+document.getElementById("pantalla1").classList.remove("activa");
+document.getElementById("pantalla2").classList.add("activa");
+}
+
+const botonNo = document.getElementById("botonNo");
+
+botonNo.addEventListener("mouseover", function(){
+const x = Math.random() * (window.innerWidth - 100);
+const y = Math.random() * (window.innerHeight - 50);
+botonNo.style.left = x + "px";
+botonNo.style.top = y + "px";
+});
+
+function acepto(){
+document.getElementById("pantalla2").classList.remove("activa");
+document.getElementById("pantallaFinal").classList.add("activa");
+
+setTimeout(crearCorazones,2000);
+}
+
+function crearCorazones(){
+for(let i=0;i<40;i++){
+let corazon = document.createElement("div");
+corazon.classList.add("corazon");
+corazon.innerHTML="❤️";
+corazon.style.left=Math.random()*100+"vw";
+corazon.style.animationDuration=(Math.random()*3+2)+"s";
+document.body.appendChild(corazon);
+}
+}
+
+</script>
+
+</body>
+</html>
